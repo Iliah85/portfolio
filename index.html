@@ -17,11 +17,12 @@ html{-webkit-text-size-adjust:100%;background:#bbc8f5 url(assets/slides/paper-bg
 body{margin:0}
 img,video{display:block}
 
-/* slides one after another, a strip of background between them, no transitions */
+/* slides one after another, no transitions; the content slides touch each other */
 .book{width:min(100%,1440px);margin:0 auto;padding-bottom:0;display:grid;gap:clamp(8px,3.05vw,44px)}
 .hero{margin-bottom:calc(clamp(40px,6.5vw,95px) - clamp(8px,3.05vw,44px))}
 @media (max-width:760px){.hero{min-height:0!important;padding:9vw 0 13vw!important;margin-bottom:0}.stage{width:94%!important}.hint .lbl{font-size:4.3vw!important}.hint svg{width:7vw!important}.props img[src*="u_photo3"],.props img[src*="u_photo4"],.props img[src*="u_sticky"],.props img[src*="clip2"]{display:none}}
 .slide{position:relative;margin:0;line-height:0}
+.slide+.slide{margin-top:calc(-1 * clamp(8px,3.05vw,44px))}
 
 /* theatre curtains over the side margins; they reach a little onto the slides */
 :root{--book:min(100vw,1440px);--overlap:clamp(10px,2.2vw,34px);--cw:calc((100vw - var(--book)) / 2 + var(--overlap))}
@@ -85,22 +86,6 @@ html[data-edge=board] .curtain::after,html[data-edge=board] .curtain::before{dis
 html[data-edge=board] .curtain.left{background:url(assets/edges/left.webp) right top/1000px auto no-repeat}
 html[data-edge=board] .curtain.right{background:url(assets/edges/right.webp) left top/1000px auto no-repeat}
 @media (max-width:760px){html[data-edge=board] .curtain{display:none}}
-/* crumpled paper strip across each join, with the hand-drawn name running along it */
-.divider{position:absolute;left:0;width:100%;bottom:0;transform:translateY(49%);aspect-ratio:2880/480;z-index:5;pointer-events:none;container-type:inline-size}
-.divider .pf{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:paperframe 1.5s step-end infinite}
-.divider .pf:nth-child(2){animation-delay:-1s}
-.divider .pf:nth-child(3){animation-delay:-.5s}
-@keyframes paperframe{0%{opacity:1}33.333%{opacity:0}}
-.divider .ink{position:absolute;left:0;right:0;top:50%;height:4.9cqw;transform:translateY(-52%);opacity:.94;filter:drop-shadow(0 1px 0 rgba(60,35,10,.35));
-  -webkit-mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.divider .ink i{position:absolute;inset:0;background-repeat:repeat-x;background-size:auto 100%;opacity:0;
-  animation:boil .48s step-end infinite,run 4s linear infinite}
-.divider .ink i:nth-child(1){background-image:url(assets/divider/namew1.webp?v=3)}
-.divider .ink i:nth-child(2){background-image:url(assets/divider/namew2.webp?v=3);animation-delay:-.32s,0s}
-.divider .ink i:nth-child(3){background-image:url(assets/divider/namew3.webp?v=3);animation-delay:-.16s,0s}
-@keyframes boil{0%{opacity:1}33.333%{opacity:0}}
-@keyframes run{from{background-position-x:0}to{background-position-x:-15.67cqw}}
-@media (prefers-reduced-motion:reduce){.divider .pf,.divider .ink i{animation:none}.divider .pf:first-child,.divider .ink i:first-child{opacity:1}}
 .slide>img{width:100%;height:auto;filter:drop-shadow(0 4px 6px rgba(40,30,20,.22)) drop-shadow(0 14px 22px rgba(40,30,20,.18))}
 .slide.cover>img{filter:none}
 /* ===== cover: the blueprint sheet, centred in the first screen ===== */
@@ -285,26 +270,14 @@ dialog .close{position:fixed;top:12px;left:12px;width:44px;height:44px;border-ra
 
   <figure class="slide cut first" id="start">
     <img src="assets/slides/s1-1440.webp?v=2" srcset="assets/slides/s1-1440.webp?v=2 1440w, assets/slides/s1-2880.webp?v=2 2880w" sizes="(max-width:1440px) 100vw, 1440px" width="2880" height="7202" alt="معرفی ایلیا حیدرآبادی (هموگرافیک)، سوابق، مهارت‌ها و طراحی پوستر">
-      <div class="divider" aria-hidden="true">
-      <img class="pf" src="assets/divider/paper1.webp?v=3" alt=""><img class="pf" src="assets/divider/paper2.webp?v=3" alt=""><img class="pf" src="assets/divider/paper3.webp?v=3" alt="">
-      <div class="ink"><i></i><i></i><i></i></div>
-    </div>
   </figure>
 
   <figure class="slide">
     <img src="assets/slides/s2-1440.webp" srcset="assets/slides/s2-1440.webp 1440w, assets/slides/s2-2880.webp 2880w" sizes="(max-width:1440px) 100vw, 1440px" width="2880" height="7202" loading="lazy" alt="فتومونتاژ و تامنیل یوتیوب، طراحی جلد کتاب، لوگوتایپ‌ها و لوگوی دیباچه">
-      <div class="divider" aria-hidden="true">
-      <img class="pf" src="assets/divider/paper1.webp?v=3" alt=""><img class="pf" src="assets/divider/paper2.webp?v=3" alt=""><img class="pf" src="assets/divider/paper3.webp?v=3" alt="">
-      <div class="ink"><i></i><i></i><i></i></div>
-    </div>
   </figure>
 
   <figure class="slide">
     <img src="assets/slides/s3-1440.webp" srcset="assets/slides/s3-1440.webp 1440w, assets/slides/s3-2880.webp 2880w" sizes="(max-width:1440px) 100vw, 1440px" width="2880" height="7202" loading="lazy" alt="برندبوک دیباچه: اسکچ‌ها و صفحه‌های برندبوک">
-      <div class="divider" aria-hidden="true">
-      <img class="pf" src="assets/divider/paper1.webp?v=3" alt=""><img class="pf" src="assets/divider/paper2.webp?v=3" alt=""><img class="pf" src="assets/divider/paper3.webp?v=3" alt="">
-      <div class="ink"><i></i><i></i><i></i></div>
-    </div>
   </figure>
 
   <figure class="slide cut last">
